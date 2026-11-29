@@ -1,0 +1,9 @@
+{"generatedAt":"2026-11-29T08:00:00Z","team":{"id":1,"name":"Arsenal"},"opponent":{"id":2,"name":"Mock United"},
+"nextFixture":{"date":"2026-12-02 20:00:00","league":"Premier League","home":"Arsenal"},
+"matches":[{"id":1,"date":"2026-11-01 15:00:00","opp":"Team A","venue":"home","gf":2,"ga":1,"result":"W","formation":"4-2-3-1"},{"id":2,"date":"2026-11-08 15:00:00","opp":"Team B","venue":"away","gf":0,"ga":0,"result":"D","formation":"4-2-3-1"},{"id":3,"date":"2026-11-22 15:00:00","opp":"Team C","venue":"home","gf":1,"ga":3,"result":"L","formation":"4-3-3"}],
+"formations":{"4-2-3-1":2,"4-3-3":1},"mainFormation":"4-2-3-1",
+"xi":[{"field":"1:1","name":"Player Keeper"},{"field":"2:1","name":"Player Rb"},{"field":"2:2","name":"Player Cb"},{"field":"2:3","name":"Player Cbb"},{"field":"2:4","name":"Player Lb"},{"field":"3:1","name":"Player Dm"},{"field":"3:2","name":"Player Dmm"},{"field":"4:1","name":"Player Rw"},{"field":"4:2","name":"Player Am"},{"field":"4:3","name":"Player Lw"},{"field":"5:1","name":"Player Striker"}],
+"statsFor":{"BALL_POSSESSION":52.3,"SHOTS_TOTAL":13.1,"SHOTS_ON_TARGET":4.6,"CORNERS":5.2,"FOULS":11},"statsAgainst":{"BALL_POSSESSION":47.7,"SHOTS_TOTAL":10.4,"SHOTS_ON_TARGET":3.3,"CORNERS":4.1,"FOULS":12.5},
+"goalsByWindow":{"for":[0,1,0,1,1,0],"against":[0,0,1,0,1,2]},"goalTypes":{"Open play / other":2,"Penalty":1},"concededTypes":{"Open play / other":3,"Header":1},
+"scorers":[{"name":"Player Striker","goals":2}],"starters":[{"name":"Player Keeper","starts":3}],"firstGoal":{"for":1,"against":2},"comeback":{"timesBehind":2,"pointsAfterBehind":1},
+"findings":["Mock United come in at 1W 1D 1L from their last 3.","Main shape is 4-2-3-1."]}
