@@ -86,3 +86,6 @@ h1, h2, h3 { font-family: 'Archivo Black', sans-serif; font-weight: 400; margin:
   .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+.results td:last-child { white-space: nowrap; font-size: 13px; }
+.shead, .srow { grid-template-columns: 58px 1fr 58px; }
+.shead span { font-size: 10.5px; line-height: 1.3; }
