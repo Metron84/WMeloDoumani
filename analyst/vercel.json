@@ -1,1 +1,6 @@
-{ "framework": "vite", "buildCommand": "vite build", "outputDirectory": "dist" }
+{
+  "framework": "vite",
+  "buildCommand": "vite build",
+  "outputDirectory": "dist",
+  "rewrites": [{ "source": "/api/report", "destination": "https://thereflectivefootball.com/api/analysis/report" }]
+}
