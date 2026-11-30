@@ -159,7 +159,7 @@ export default function Home() {
       <footer className="foot">
         <div className="wrap foot__inner">
           <span>© 2026 {identity.name}</span>
-          <span>melodoumani.com</span>
+          <span>https://melo.thereflectivefootball.com</span>
         </div>
       </footer>
     </>

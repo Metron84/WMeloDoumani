@@ -1,4 +1,4 @@
-# Deploying melodoumani.com
+# Deploying https://melo.thereflectivefootball.com
 
 ## Short answer on environment variables
 
@@ -17,7 +17,7 @@ cd WMeloDoumani-main
 
 git init
 git add .
-git commit -m "Rebuild melodoumani.com as a portfolio and digital CV"
+git commit -m "Rebuild https://melo.thereflectivefootball.com as a portfolio and digital CV"
 git branch -M main
 git remote add origin https://github.com/Metron84/WMeloDoumani.git
 git push -u origin main --force
@@ -34,7 +34,7 @@ Note `--force`: this replaces the old site entirely rather than merging with it.
 5. Environment variables: **leave empty**.
 6. Deploy.
 
-Then add `melodoumani.com` under Project, Settings, Domains.
+Then add `https://melo.thereflectivefootball.com` under Project, Settings, Domains.
 
 ## Things that must be committed, not generated
 

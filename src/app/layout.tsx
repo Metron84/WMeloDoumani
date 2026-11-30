@@ -25,10 +25,10 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://melodoumani.com"),
+  metadataBase: new URL("https://melo.thereflectivefootball.com"),
   title: `${identity.name} — ${identity.role}`,
   description: identity.summary,
-  alternates: { canonical: "https://melodoumani.com" },
+  alternates: { canonical: "https://melo.thereflectivefootball.com" },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${identity.name} — ${identity.role}`,
     description: identity.summary,
-    url: "https://melodoumani.com",
+    url: "https://melo.thereflectivefootball.com",
     siteName: identity.name,
     locale: "en_GB",
     type: "profile",
@@ -75,8 +75,8 @@ const personSchema = {
   description: identity.summary,
   email: `mailto:${identity.email}`,
   telephone: identity.phone,
-  url: "https://melodoumani.com",
-  image: "https://melodoumani.com/melo-portrait.jpg",
+  url: "https://melo.thereflectivefootball.com",
+  image: "https://melo.thereflectivefootball.com/melo-portrait.jpg",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Dubai",

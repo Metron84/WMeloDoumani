@@ -179,7 +179,7 @@ class Page:
     def footer(self):
         self.c.setFont("DisplayR", 7)
         self.c.setFillColor(MUTE)
-        self.c.drawString(M, M - 10, "melodoumani.com")
+        self.c.drawString(M, M - 10, "https://melo.thereflectivefootball.com")
         self.c.drawRightString(W - M, M - 10, "W. Melo Doumani")
 
     def rule(self, colour=RULE, weight=0.6):
@@ -252,8 +252,9 @@ def build():
     c.drawString(
         M,
         H - 104,
-        f"{i['location']}  ·  {i['visa']}  ·  {i['phone']}  ·  {i['email']}  ·  melodoumani.com",
+        f"{i['location']}  ·  {i['visa']}  ·  {i['phone']}  ·  {i['email']}",
     )
+    c.drawString(M, H - 118, "https://melo.thereflectivefootball.com")
 
     p = Page(c)
     p.y = H - 168

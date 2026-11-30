@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// SINGLE SOURCE OF TRUTH — melodoumani.com
+// SINGLE SOURCE OF TRUTH — https://melo.thereflectivefootball.com
 // Published figures are static. The work-section counters read `channels` below.
 // Do not replace them with Supabase channel_stats or another live feed.
 // ---------------------------------------------------------------------------
