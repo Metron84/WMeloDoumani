@@ -56,6 +56,7 @@ export function ScrollStory() {
   const [inFilm, setInFilm] = useState(false);
   const [idle, setIdle] = useState(false);
   const [atEnd, setAtEnd] = useState(false);
+  const [moved, setMoved] = useState(false);
   const hasMusic = MUSIC_BASE !== "";
   const FADE = 4; // seconds of crossfade between songs
   const VOL = 0.7;
@@ -189,6 +190,7 @@ export function ScrollStory() {
       clearTimeout(t);
       t = window.setTimeout(() => setIdle(true), 3500);
       setAtEnd(root.scrollTop + root.clientHeight >= root.scrollHeight - 8);
+      if (root.scrollTop > root.clientHeight * 0.25) setMoved(true);
     };
     root.addEventListener("scroll", wait, { passive: true });
     wait();
@@ -254,6 +256,10 @@ export function ScrollStory() {
             Tap to begin
           </button>
           <p className="st-small">{hasMusic ? "With music. Scroll at your own pace." : "Scroll at your own pace."}</p>
+          <p className="st-gate-hint" aria-hidden="true">
+            Then scroll for more
+            <span className="st-arrow" />
+          </p>
         </div>
       ) : null}
       <nav className="st-dots" aria-label="Chapters">
@@ -270,7 +276,18 @@ export function ScrollStory() {
         ))}
       </nav>
 
-      {begun && idle && !atEnd && !inFilm ? (
+      {begun && !moved ? (
+        <button
+          type="button"
+          className="st-hint"
+          onClick={() => feed.current?.scrollBy({ top: feed.current.clientHeight, behavior: "smooth" })}
+        >
+          Scroll for more
+          <span className="st-arrow" aria-hidden="true" />
+        </button>
+      ) : null}
+
+      {begun && moved && idle && !atEnd && !inFilm ? (
         <button
           type="button"
           className="st-cue"
