@@ -301,6 +301,7 @@ export function ScrollStory() {
       <main ref={feed} className="st-feed" id="main">
         {/* OPENING */}
         <section className={`st-s st-open${inFilm ? " is-film" : ""}`} data-chapter="open" id="open" aria-label="Opening">
+          <div className="st-fill" aria-hidden="true" style={{ backgroundImage: `url(${reel.image})` }} />
           <video
             ref={openVideo}
             className="st-bgv"

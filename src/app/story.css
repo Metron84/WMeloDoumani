@@ -752,3 +752,20 @@ body {
   .st-hint, .st-gate-hint { animation: none; opacity: 1; }
   .st-arrow { animation: none; }
 }
+
+/* opening film on tall screens: show the whole frame so its captions read in full */
+
+.st-fill { display: none; }
+
+@media (orientation: portrait) {
+  .st-open .st-fill {
+    display: block;
+    position: absolute;
+    inset: -40px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(28px) brightness(0.45);
+  }
+  .st-open .st-bgv { object-fit: contain; }
+  .st-open .st-shade { background: linear-gradient(#07090fcc, transparent 14%, transparent 86%, #07090fcc); }
+}
