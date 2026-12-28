@@ -638,3 +638,8 @@ body {
 }
 
 .st-open.is-film .st-next { opacity: 0; }
+
+@media (min-width: 860px) {
+  .st-books { justify-content: safe center; gap: 28px; }
+  .st-shelf .st-mid { text-align: center; }
+}
