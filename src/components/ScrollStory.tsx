@@ -228,7 +228,7 @@ export function ScrollStory() {
         <a href="#open" className="st-mark" onClick={(e) => { e.preventDefault(); jump("open"); }}>
           W. Melo Doumani
         </a>
-        {begun ? (
+        {begun && (inFilm || hasMusic) ? (
           <button type="button" className="st-snd" aria-pressed={!muted} onClick={toggleSound}>
             <span className="st-eq" aria-hidden="true" data-on={!muted && hasMusic} />
             <span className="st-np">
@@ -324,7 +324,7 @@ export function ScrollStory() {
             <p className="st-kick">Chapter one</p>
             <h2 className="st-h2">The fan</h2>
             <p className="st-body">Before the writing, the films and the apps, I was a fan. Everything since started there.</p>
-            <p className="st-body st-ph">[The club, the city and the first match you remember.]</p>
+            <p className="st-body">Win or lose, the match was never the whole story. The room was.</p>
             <p className="st-body">I always watched the people watching. That is the story I kept coming back to.</p>
           </div>
           <Next label="The writer" />
@@ -513,6 +513,7 @@ export function ScrollStory() {
               <a href="https://linkedin.com/in/wmelodoumani" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·{" "}
               <a href="https://github.com/Metron84" target="_blank" rel="noopener noreferrer">GitHub</a>
             </p>
+            {hasMusic ? (
             <details className="st-credits">
               <summary>Music on this page</summary>
               <ol>
@@ -522,6 +523,7 @@ export function ScrollStory() {
               </ol>
               <p>All music belongs to its composers, performers and labels.</p>
             </details>
+            ) : null}
           </div>
         </section>
       </main>
