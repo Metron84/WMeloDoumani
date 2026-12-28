@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="The Smudge on the Canvas, by W. Melo Doumani">
+<defs>
+<filter id="ink" x="-50%" y="-50%" width="200%" height="200%">
+<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feGaussianBlur in="d" stdDeviation="1.4"/>
+</filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0"/></filter>
+<radialGradient id="s" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1a1714" stop-opacity=".95"/><stop offset=".55" stop-color="#2a2622" stop-opacity=".75"/><stop offset="1" stop-color="#2a2622" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="600" height="900" fill="#f4e9e1"/>
+<rect width="600" height="900" filter="url(#grain)"/>
+<g font-family="Georgia, 'Times New Roman', serif" fill="#141210" text-anchor="middle">
+<text x="300" y="100" font-size="38" font-weight="700" letter-spacing="1">THE SMUDGE ON</text>
+<text x="300" y="146" font-size="38" font-weight="700" letter-spacing="1">THE CANVAS</text>
+</g>
+<g filter="url(#ink)" transform="rotate(-28 300 440)">
+<ellipse cx="300" cy="440" rx="58" ry="44" fill="url(#s)"/>
+<ellipse cx="292" cy="446" rx="34" ry="26" fill="#141210" opacity=".55"/>
+</g>
+<g font-family="Georgia, 'Times New Roman', serif" font-style="italic" fill="#2a2622" text-anchor="middle" font-size="16">
+<text x="300" y="610">From the Cushion Economy</text>
+<text x="300" y="632">to the Reflective Path</text>
+<text x="300" y="654">and the Home of Peace</text>
+</g>
+<text x="300" y="840" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" letter-spacing="2" fill="#141210" text-anchor="middle">W. MELO DOUMANI</text>
+</svg>

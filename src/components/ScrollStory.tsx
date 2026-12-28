@@ -17,6 +17,18 @@ import {
 import { books, identity, papers, reel } from "@/data/cv";
 
 const YT = "https://www.youtube.com/@thereflectivefootball";
+
+// In the order of `books` in cv.ts.
+const BOOK_COVERS = [
+  "/covers/smudge-on-the-canvas.svg",
+  "/covers/cold-war-in-your-head.svg",
+  "/covers/perspectives-melo-or-cypher.svg",
+];
+const BOOK_LINES = [
+  "From the cushion economy to the reflective path. Kindle.",
+  "The actual divide, from hunter-gatherers to now. Kindle.",
+  "100 quotes. Can a machine improve one? Kindle.",
+];
 const IG = "https://www.instagram.com/thereflectivefootball";
 
 function Next({ label }: { label: string }) {
@@ -42,6 +54,8 @@ export function ScrollStory() {
   const phase = useRef<"gate" | "film" | "music">("gate");
   const openVideo = useRef<HTMLVideoElement>(null);
   const [inFilm, setInFilm] = useState(false);
+  const [idle, setIdle] = useState(false);
+  const [atEnd, setAtEnd] = useState(false);
   const hasMusic = MUSIC_BASE !== "";
   const FADE = 4; // seconds of crossfade between songs
   const VOL = 0.7;
@@ -167,9 +181,22 @@ export function ScrollStory() {
       root.scrollBy({ top: d * root.clientHeight, behavior: still.matches ? "auto" : "smooth" });
     };
     addEventListener("keydown", onKey);
+
+    // the scroll reminder: shows after a few seconds still, hides on any move
+    let t = 0;
+    const wait = () => {
+      setIdle(false);
+      clearTimeout(t);
+      t = window.setTimeout(() => setIdle(true), 3500);
+      setAtEnd(root.scrollTop + root.clientHeight >= root.scrollHeight - 8);
+    };
+    root.addEventListener("scroll", wait, { passive: true });
+    wait();
     return () => {
       seen.disconnect();
       removeEventListener("keydown", onKey);
+      root.removeEventListener("scroll", wait);
+      clearTimeout(t);
     };
   }, []);
 
@@ -243,6 +270,17 @@ export function ScrollStory() {
         ))}
       </nav>
 
+      {begun && idle && !atEnd ? (
+        <button
+          type="button"
+          className="st-cue"
+          onClick={() => feed.current?.scrollBy({ top: feed.current.clientHeight, behavior: "smooth" })}
+        >
+          <span className="st-cue-mouse" aria-hidden="true"><i /></span>
+          Scroll to keep going
+        </button>
+      ) : null}
+
       <main ref={feed} className="st-feed" id="main">
         {/* OPENING */}
         <section className={`st-s st-open${inFilm ? " is-film" : ""}`} data-chapter="open" id="open" aria-label="Opening">
@@ -259,9 +297,6 @@ export function ScrollStory() {
           />
           <div className="st-shade" />
           <h1 className="st-sr">W. Melo Doumani</h1>
-          {begun ? (
-            <p className="st-flash">I write, film and build football stories, and the apps that keep fans coming back.</p>
-          ) : null}
           <Next label="The fan" />
         </section>
 
@@ -270,8 +305,9 @@ export function ScrollStory() {
           <div className="st-mid">
             <p className="st-kick">Chapter one</p>
             <h2 className="st-h2">The fan</h2>
-            <p className="st-body st-ph">[Where it started: the club, the city, the first match you remember.]</p>
-            <p className="st-body st-ph">[One line on why the fans, not the players, became your story.]</p>
+            <p className="st-body">Before the writing, the films and the apps, I was a fan. Everything since started there.</p>
+            <p className="st-body st-ph">[The club, the city and the first match you remember.]</p>
+            <p className="st-body">I always watched the people watching. That is the story I kept coming back to.</p>
           </div>
           <Next label="The writer" />
         </section>
@@ -287,7 +323,7 @@ export function ScrollStory() {
               <li className="st-mast-b">The Watch Post</li>
               <li className="st-mast-c">Meer</li>
             </ul>
-            <p className="st-body">Match analysis, features and essays for twenty years. Then three books and three papers.</p>
+            <p className="st-body">Twenty years of match analysis, features and essays. Then the questions got bigger than a match report, so I wrote three books and three papers.</p>
           </div>
           <Next label="The books" />
         </section>
@@ -299,13 +335,10 @@ export function ScrollStory() {
           </div>
           <div className="st-strip st-books" tabIndex={0} aria-label="Books by W. Melo Doumani">
             {books.map((b, i) => (
-              <a key={b.href} className={`st-book st-book--${i + 1}`} href={b.href} target="_blank" rel="noopener noreferrer">
-                <span className="st-cover" aria-hidden="true">
-                  <span className="st-art" />
-                  <span className="st-ct">{b.title}</span>
-                  <span className="st-cb">W. Melo Doumani</span>
-                </span>
-                <span className="st-cap"><b>{b.title}</b>{b.meta}</span>
+              <a key={b.href} className="st-book" href={b.href} target="_blank" rel="noopener noreferrer">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="st-cover st-cover--img" src={BOOK_COVERS[i]} alt={`Cover of ${b.title}`} loading="lazy" />
+                <span className="st-cap"><b>{b.title}</b>{BOOK_LINES[i]}</span>
               </a>
             ))}
           </div>
@@ -360,7 +393,7 @@ export function ScrollStory() {
           <div className="st-mid">
             <p className="st-kick">Reflective Pictures</p>
             <h2 className="st-h2 st-h2s">The slate</h2>
-            <p className="st-body">Features and series in development, written in Dubai.</p>
+            <p className="st-body">The stories I want to tell beyond football: features and series in development, written in Dubai.</p>
           </div>
           <div className="st-strip st-posters" tabIndex={0} aria-label="Film posters">
             {posters.map(([k, n, l]) => (
@@ -380,7 +413,7 @@ export function ScrollStory() {
           <div className="st-mid">
             <p className="st-kick">Chapter four · 2026</p>
             <h2 className="st-h2">The builder</h2>
-            <p className="st-body">Then I started shipping software. Every app below went online in 2026, in the order you&apos;ll see them.</p>
+            <p className="st-body">Then I stopped waiting for someone else to build the tools. Every app here went online in 2026, in the order you&apos;ll see them. Tap any of them and try it.</p>
           </div>
           <Next label={builtApps[0].name} />
         </section>
@@ -446,7 +479,7 @@ export function ScrollStory() {
           <div className="st-mid">
             <p className="st-kick">Chapter six · 2027</p>
             <h2 className="st-h2">Now and next</h2>
-            <p className="st-body st-ph">[What you are building in 2027, in one or two lines.]</p>
+            <p className="st-body">In 2027 The Reflective Football grows from a channel into a network: more films with the fans who make them, more studies of what they think, and a few new apps.</p>
             <ul className="st-soon">
               {nextUp.map(([h, l]) => (
                 <li key={h}><b>{h}</b> {l}</li>
