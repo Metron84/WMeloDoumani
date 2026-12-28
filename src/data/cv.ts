@@ -6,7 +6,7 @@
 
 export const identity = {
   name: "W. Melo Doumani",
-  role: "Media creator, founder of The Reflective Football, and builder of custom AI tools and apps",
+  role: "Founder of The Reflective Football, filmmaker and app builder",
   location: "Dubai, United Arab Emirates",
   visa: "UAE Golden Visa holder",
   summary:

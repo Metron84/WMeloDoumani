@@ -245,7 +245,7 @@ export function ScrollStory() {
 
       <main ref={feed} className="st-feed" id="main">
         {/* OPENING */}
-        <section className="st-s st-open" data-chapter="open" id="open" aria-label="Opening">
+        <section className={`st-s st-open${inFilm ? " is-film" : ""}`} data-chapter="open" id="open" aria-label="Opening">
           <video
             ref={openVideo}
             className="st-bgv"
@@ -258,10 +258,10 @@ export function ScrollStory() {
             onEnded={startMusic}
           />
           <div className="st-shade" />
-          <div className="st-head">
-            <h1 className="st-h1s">W. Melo Doumani</h1>
-            <p className="st-lede">I write, film and build football stories, and the apps that keep fans coming back.</p>
-          </div>
+          <h1 className="st-sr">W. Melo Doumani</h1>
+          {begun ? (
+            <p className="st-flash">I write, film and build football stories, and the apps that keep fans coming back.</p>
+          ) : null}
           <Next label="The fan" />
         </section>
 
@@ -337,7 +337,7 @@ export function ScrollStory() {
         {/* THE FILMMAKER */}
         <section className="st-s st-film" data-chapter="filmmaker" aria-label="The filmmaker">
           <div className="st-mid">
-            <p className="st-kick">Chapter three · since May 2026</p>
+            <p className="st-kick">Chapter three · since 1 May 2026</p>
             <h2 className="st-h2">The filmmaker</h2>
             <p className="st-body">Twenty years writing about football, then I built the thing I wanted to watch. We don&apos;t film the pitch. We film the people watching it.</p>
           </div>
@@ -348,9 +348,10 @@ export function ScrollStory() {
             ))}
           </div>
           <div className="st-stats">
-            <p><b>104,000+</b> YouTube views</p>
-            <p><b>656,000+</b> Instagram views in 180 days</p>
-            <p>No paid promotion</p>
+            <p><b>800,500</b> views</p>
+            <p><b>1M</b> impressions</p>
+            <p><b>1,700</b> hours watched</p>
+            <p><b>AED 0</b> spent on ads</p>
           </div>
           <Next label="The slate" />
         </section>

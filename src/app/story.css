@@ -599,3 +599,42 @@ body {
 @media (min-width: 860px) and (min-height: 560px) {
   .st-book, .st-paper { width: 230px; }
 }
+
+/* opening, v3: the film's own captions stay clear -------------------------- */
+
+.st-open .st-shade { background: linear-gradient(#07090fcc, transparent 16%); }
+.st-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.st-flash {
+  position: absolute;
+  z-index: 2;
+  top: calc(64px + var(--t));
+  left: 16px;
+  right: 16px;
+  margin: 0 auto;
+  max-width: 560px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #07090fcc;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  animation: st-flash 5s ease 0.3s forwards;
+}
+
+@keyframes st-flash {
+  0% { opacity: 0; transform: translateY(-6px); }
+  12% { opacity: 1; transform: none; }
+  75% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-flash { animation: st-flash-still 5s step-end forwards; opacity: 1; }
+  @keyframes st-flash-still { to { opacity: 0; visibility: hidden; } }
+}
+
+.st-open.is-film .st-next { opacity: 0; }
