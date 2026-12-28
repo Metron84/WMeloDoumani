@@ -270,7 +270,7 @@ export function ScrollStory() {
         ))}
       </nav>
 
-      {begun && idle && !atEnd ? (
+      {begun && idle && !atEnd && !inFilm ? (
         <button
           type="button"
           className="st-cue"
