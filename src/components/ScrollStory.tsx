@@ -255,7 +255,7 @@ export function ScrollStory() {
           <button type="button" className="st-begin" onClick={begin} autoFocus>
             Tap to begin
           </button>
-          <p className="st-small">{hasMusic ? "With music. Scroll at your own pace." : "Scroll at your own pace."}</p>
+          {hasMusic ? <p className="st-small">With music.</p> : null}
           <p className="st-gate-hint" aria-hidden="true">
             Then scroll for more
             <span className="st-arrow" />
