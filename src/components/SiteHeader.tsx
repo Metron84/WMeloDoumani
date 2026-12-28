@@ -1,10 +1,9 @@
 import { identity } from "@/data/cv";
 
 const nav = [
-  { href: "#work", label: "Work" },
-  { href: "#experience", label: "Experience" },
-  { href: "#built", label: "Built" },
-  { href: "#capability", label: "Capability" },
+  { href: "#work", label: "Films" },
+  { href: "#apps", label: "Apps" },
+  { href: "#how", label: "How I work" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -40,14 +39,8 @@ export function SiteHeader() {
             ))}
           </nav>
         </details>
-        <a
-          href={identity.cvFile}
-          className="btn header__cv"
-          target="_blank"
-          rel="noopener noreferrer"
-          download
-        >
-          Download CV
+        <a href="#contact" className="btn header__cv">
+          Get in touch
         </a>
       </div>
     </header>

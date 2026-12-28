@@ -2864,3 +2864,157 @@ a.term__entry:hover .term__cmd {
   }
 }
 
+
+/* --- apps shelf (founder redesign) ---------------------------------------- */
+
+.apps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 40rem) {
+  .apps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 60rem) {
+  .apps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 1rem;
+  background: var(--paper-warm);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.app:hover,
+.app:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.app__panel {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 16 / 9;
+  padding: 1rem;
+  color: var(--paper);
+}
+
+.app__panel--ink { background: var(--ink); }
+.app__panel--blue { background: #295294; }
+.app__panel--red { background: #af2f2e; }
+.app__panel--green { background: #4e6b4b; }
+.app__panel--brown { background: #6b5a3e; }
+
+.app__mark {
+  font-family: var(--display);
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.app__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.app__name {
+  font-family: var(--display);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.app__status {
+  flex: none;
+  font-family: var(--display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2f5a2c;
+}
+
+.app__line {
+  color: rgba(10, 17, 31, 0.8);
+  line-height: 1.45;
+}
+
+.app__domain {
+  margin-top: auto;
+  font-family: var(--display);
+  font-size: 0.75rem;
+  color: var(--mute);
+  overflow-wrap: anywhere;
+}
+
+.apps__also {
+  margin: 1.75rem 0 0;
+  max-width: 60ch;
+  color: rgba(10, 17, 31, 0.8);
+}
+
+/* --- how I work ----------------------------------------------------------- */
+
+.how {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 40rem) {
+  .how {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 60rem) {
+  .how {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.how__item {
+  border-top: 2px solid var(--ink);
+  padding-top: 1rem;
+}
+
+.how__title {
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.how__line {
+  margin: 0;
+  color: rgba(10, 17, 31, 0.8);
+}
+
+.how__note {
+  margin: 1.5rem 0 0;
+  max-width: 70ch;
+  color: rgba(10, 17, 31, 0.8);
+}
+
+.how__note a {
+  color: var(--red-text);
+}

@@ -2,16 +2,9 @@ import Image from "next/image";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Showreel } from "@/components/Showreel";
 import { ChannelPanels } from "@/components/ChannelPanels";
-import { ExperienceMarch } from "@/components/ExperienceMarch";
-import { BuiltTerminal } from "@/components/BuiltTerminal";
-import { CapabilityBlueprint } from "@/components/CapabilityBlueprint";
-import { PublishedBook } from "@/components/PublishedBook";
-import {
-  identity,
-  links,
-  publishedWorks,
-  reel,
-} from "@/data/cv";
+import { AppShelf } from "@/components/AppShelf";
+import { HowIWork } from "@/components/HowIWork";
+import { identity, links, reel } from "@/data/cv";
 
 export default function Home() {
   return (
@@ -27,24 +20,17 @@ export default function Home() {
           <div className="wrap hero__grid">
             <div>
               <p className="eyebrow">
-                {identity.location} · {identity.visa}
+                Founder, The Reflective Football · {identity.location}
               </p>
               <h1 className="hero__name">{identity.name}</h1>
-              <p className="hero__role">{identity.role}</p>
-              <p className="hero__open">{identity.openTo}</p>
+              <p className="hero__role">{identity.headline}</p>
               <p className="hero__summary">{identity.summary}</p>
               <div className="hero__actions">
-                <a
-                  href={identity.cvFile}
-                  className="btn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  download
-                >
-                  Download CV
+                <a href="#apps" className="btn">
+                  See what I&apos;ve built
                 </a>
                 <a href="#work" className="btn btn--ghost">
-                  See the work
+                  Watch the films
                 </a>
               </div>
             </div>
@@ -64,11 +50,12 @@ export default function Home() {
           </div>
         </section>
 
-        {/* THE WORK */}
+        {/* FILMS */}
         <section className="section section--alt" id="work">
           <div className="wrap">
             <div className="section__head">
-              <h2 className="section__title">The work</h2>
+              <p className="eyebrow">Football is nothing without the fans</p>
+              <h2 className="section__title">The films</h2>
             </div>
 
             <Showreel
@@ -84,50 +71,27 @@ export default function Home() {
           </div>
         </section>
 
-        {/* EXPERIENCE */}
-        <section className="section" id="experience">
+        {/* APPS */}
+        <section className="section" id="apps">
           <div className="wrap">
             <div className="section__head">
-              <h2 className="section__title">Experience</h2>
+              <p className="eyebrow">Live, and yours to try</p>
+              <h2 className="section__title">The apps</h2>
             </div>
-            <ExperienceMarch />
+            <AppShelf />
           </div>
         </section>
 
-        {/* BUILT */}
-        <section className="section section--alt" id="built">
+        {/* HOW I WORK */}
+        <section className="section section--alt" id="how">
           <div className="wrap">
             <div className="section__head">
-              <p className="eyebrow">Products, platforms and games, all shipped</p>
-              <h2 className="section__title">Built</h2>
+              <p className="eyebrow">One person, four jobs</p>
+              <h2 className="section__title">How I work</h2>
             </div>
-            <BuiltTerminal />
+            <HowIWork />
           </div>
         </section>
-
-        {/* CAPABILITY */}
-        <section className="section blueprint-band" id="capability">
-          <div className="wrap">
-            <div className="section__head section__head--on-ink">
-              <p className="eyebrow eyebrow--light">Strategy, research, tools, languages</p>
-              <h2 className="section__title">Capability</h2>
-            </div>
-            <CapabilityBlueprint />
-          </div>
-        </section>
-
-        {/* PUBLISHED */}
-        {publishedWorks.length > 0 ? (
-          <section className="section" id="published">
-            <div className="wrap">
-              <div className="section__head">
-                <p className="eyebrow">In print and on record</p>
-                <h2 className="section__title">Published</h2>
-              </div>
-              <PublishedBook />
-            </div>
-          </section>
-        ) : null}
 
         {/* CONTACT */}
         <section className="section contact" id="contact">
@@ -135,15 +99,6 @@ export default function Home() {
             <h2 className="contact__title">Get in touch</h2>
             <a href={`mailto:${identity.email}`} className="contact__mail">
               {identity.email}
-            </a>
-            <a
-              href={identity.cvFile}
-              className="btn contact__cv"
-              target="_blank"
-              rel="noopener noreferrer"
-              download
-            >
-              Download CV
             </a>
             <div className="contact__links">
               {links.map((l) => (

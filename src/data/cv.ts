@@ -6,13 +6,13 @@
 
 export const identity = {
   name: "W. Melo Doumani",
-  role: "Media creator, founder of The Reflective Football, and builder of custom AI tools and apps",
+  role: "Founder of The Reflective Football, filmmaker and app builder",
+  headline:
+    "I make football films, and I build the apps that keep fans coming back.",
   location: "Dubai, United Arab Emirates",
   visa: "UAE Golden Visa holder",
   summary:
-    "Twenty years writing about football, then I built the thing I wanted to watch. I direct and cut the films, run the strategy work, and ship the software. All of it out of Dubai.",
-  openTo:
-    "Open to roles in content leadership, communications and sports media.",
+    "Twenty years writing about football, then I built the thing I wanted to watch. I direct and cut the films, run the research, and ship the software. All of it out of Dubai.",
   email: "doumaniw@gmail.com",
   phone: "+971 52 120 4324",
   cvFile: "/melo-doumani-cv.pdf",
@@ -468,3 +468,98 @@ export const links = [
   { label: "LinkedIn", href: "https://linkedin.com/in/wmelodoumani" },
   { label: "GitHub", href: "https://github.com/Metron84" },
 ];
+
+
+// ---------------------------------------------------------------------------
+// APPS — the featured shelf. Few on purpose: each one live and tappable.
+// ---------------------------------------------------------------------------
+
+export type App = {
+  name: string;
+  line: string;
+  href: string;
+  domain: string;
+  /** Panel colour on the card, from the TRF palette. */
+  tone: "ink" | "blue" | "red" | "green" | "brown";
+  status: "Live" | "Private" | "Invite only";
+};
+
+export const featuredApps: App[] = [
+  {
+    name: "The Reflective Football",
+    line: "The fan-first network: films, the Watch streaming app, quizzes, The Reflectives awards and the Guesser.",
+    href: "https://thereflectivefootball.com",
+    domain: "thereflectivefootball.com",
+    tone: "ink",
+    status: "Live",
+  },
+  {
+    name: "TRF Research",
+    line: "Published fan studies. Study 01, Then vs Now, is open to read with its data.",
+    href: "https://research.thereflectivefootball.com",
+    domain: "research.thereflectivefootball.com",
+    tone: "blue",
+    status: "Live",
+  },
+  {
+    name: "TapiTap",
+    line: "Free games made in Dubai, in a store dressed as a shop. Tap play: no download, no sign-in.",
+    href: "https://tapitap.app",
+    domain: "tapitap.app",
+    tone: "red",
+    status: "Live",
+  },
+  {
+    name: "TPD Studio",
+    line: "Put a business problem to a panel drawn from 350 thinkers, then export the session as a deck or a doc.",
+    href: "https://www.metronventures.com/tpd-studio",
+    domain: "metronventures.com",
+    tone: "green",
+    status: "Live",
+  },
+  {
+    name: "Library of OZ",
+    line: "500 books, films, series and paintings, with where to stream each one in the UAE.",
+    href: "https://culture.thereflectivefootball.com",
+    domain: "culture.thereflectivefootball.com",
+    tone: "brown",
+    status: "Live",
+  },
+];
+
+/** Named in one line under the shelf. No links: private or not finished. */
+export const alsoBuilt = [
+  "TRF Pulse, a private fan-pulse desk",
+  "TRF Reporters",
+  "Questions for a Winner",
+  "Maestro",
+  "ScreenBuddy",
+  "All In",
+  "the thinker apps",
+];
+
+// ---------------------------------------------------------------------------
+// HOW I WORK — four jobs, one person
+// ---------------------------------------------------------------------------
+
+export const howIWork = [
+  {
+    title: "Films",
+    line: "Direct, shoot and cut. Reels for reach, YouTube for depth, the site to keep them.",
+  },
+  {
+    title: "Research",
+    line: "Decision-grade studies in two-week sprints, including six Distress Radar 2026 sector reports.",
+  },
+  {
+    title: "Strategy",
+    line: "Sponsorship pricing and B2B go-to-market, from brief to launch at e&.",
+  },
+  {
+    title: "Software",
+    line: "Next.js, Supabase and Vercel, with Claude and local models doing the heavy lifting.",
+  },
+];
+
+export const trackRecord =
+  "Sports writer at Arab News, The Watch Post and Meer since 2006, with 8,000+ published pieces · copywriter at e& · research for Standard Bank · founder of Metron Ventures · author of The Smudge on the Canvas.";
