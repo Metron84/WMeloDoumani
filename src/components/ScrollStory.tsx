@@ -14,7 +14,7 @@ import {
   MUSIC_BASE,
   type ChapterId,
 } from "@/data/story";
-import { identity, reel } from "@/data/cv";
+import { books, identity, papers, reel } from "@/data/cv";
 
 const YT = "https://www.youtube.com/@thereflectivefootball";
 const IG = "https://www.instagram.com/thereflectivefootball";
@@ -39,6 +39,9 @@ export function ScrollStory() {
   const decks = [useRef<HTMLAudioElement>(null), useRef<HTMLAudioElement>(null)];
   const live = useRef(0); // which deck is playing
   const fading = useRef(false);
+  const phase = useRef<"gate" | "film" | "music">("gate");
+  const openVideo = useRef<HTMLVideoElement>(null);
+  const [inFilm, setInFilm] = useState(false);
   const hasMusic = MUSIC_BASE !== "";
   const FADE = 4; // seconds of crossfade between songs
   const VOL = 0.7;
@@ -81,22 +84,41 @@ export function ScrollStory() {
     setTimeout(() => { fading.current = false; }, FADE * 1000 + 200);
   };
 
+  // The playlist starts once the opening film has ended, or once they scroll past it.
+  const startMusic = () => {
+    if (phase.current === "music") return;
+    phase.current = "music";
+    setInFilm(false);
+    const v = openVideo.current;
+    if (v) { v.muted = true; v.loop = true; }
+    if (!muted) startTrack(0, true);
+  };
+
+  const startMusicRef = useRef(startMusic);
+  startMusicRef.current = startMusic;
+
   const begin = () => {
     setBegun(true);
     setMuted(false);
-    startTrack(0, true);
-    // unlock the second deck inside this tap, so phones let the next song start later
-    const b = decks[1].current;
-    if (b && hasMusic) {
-      b.src = srcOf(1);
-      b.muted = true;
-      b.play().then(() => { b.pause(); b.muted = false; }).catch(() => { b.muted = false; });
+    phase.current = "film";
+    setInFilm(true);
+    // unlock both music decks inside this tap, so phones let them play later
+    if (hasMusic) {
+      decks.forEach((d, i) => {
+        const a = d.current;
+        if (!a) return;
+        a.src = srcOf(i);
+        a.muted = true;
+        a.play().then(() => { a.pause(); a.muted = false; }).catch(() => { a.muted = false; });
+      });
     }
-    const v = feed.current?.querySelector<HTMLVideoElement>(".st-open video");
+    const v = openVideo.current;
     if (v) {
       if (!v.src && v.dataset.src) v.src = v.dataset.src;
-      v.muted = true; // the soundtrack carries the sound; films stay silent under it
-      v.play().catch(() => {});
+      v.loop = false;
+      v.currentTime = 0;
+      v.muted = false; // the opening film plays with its own soundtrack
+      v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
     }
   };
 
@@ -117,15 +139,19 @@ export function ScrollStory() {
           const v = s.querySelector("video");
           if (e.isIntersecting && e.intersectionRatio > 0.6) {
             setChapter(s.dataset.chapter as ChapterId);
+            if (s.dataset.chapter !== "open" && phase.current === "film") startMusicRef.current();
             s.classList.add("is-in");
             const i = screens.indexOf(s);
             load(screens[i + 1]?.querySelector("video") ?? null);
-            if (v) {
+            if (v && v !== openVideo.current) {
               load(v);
               v.muted = true;
               if (!still.matches) v.play().catch(() => {});
+            } else if (v && phase.current !== "film") {
+              load(v);
+              if (!still.matches) v.play().catch(() => {});
             }
-          } else if (v && e.intersectionRatio < 0.3) {
+          } else if (v && e.intersectionRatio < 0.3 && !(v === openVideo.current && phase.current === "film" && e.isIntersecting)) {
             v.pause();
           }
         }
@@ -150,10 +176,15 @@ export function ScrollStory() {
   const toggleSound = () => {
     const m = !muted;
     setMuted(m);
+    if (phase.current === "film") {
+      const v = openVideo.current;
+      if (v) v.muted = m;
+      return;
+    }
     const a = decks[live.current].current;
     if (!a || !hasMusic) return;
     if (m) a.pause();
-    else if (a.src) a.play().catch(() => {});
+    else if (a.src && a.currentTime > 0) a.play().catch(() => {});
     else startTrack(track, true);
   };
 
@@ -172,11 +203,15 @@ export function ScrollStory() {
           <button type="button" className="st-snd" aria-pressed={!muted} onClick={toggleSound}>
             <span className="st-eq" aria-hidden="true" data-on={!muted && hasMusic} />
             <span className="st-np">
-              {hasMusic
+              {inFilm
                 ? muted
-                  ? "Music off"
-                  : `${soundtrack[track].title} · ${soundtrack[track].by}`
-                : "Music coming"}
+                  ? "Film sound off"
+                  : "Film sound on"
+                : hasMusic
+                  ? muted
+                    ? "Music off"
+                    : `${soundtrack[track].title} · ${soundtrack[track].by}`
+                  : "Music coming"}
             </span>
           </button>
         ) : null}
@@ -211,11 +246,20 @@ export function ScrollStory() {
       <main ref={feed} className="st-feed" id="main">
         {/* OPENING */}
         <section className="st-s st-open" data-chapter="open" id="open" aria-label="Opening">
-          <video className="st-bgv" muted loop playsInline preload="metadata" poster={reel.image} data-src={reel.video} />
+          <video
+            ref={openVideo}
+            className="st-bgv"
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            poster={reel.image}
+            data-src={reel.video}
+            onEnded={startMusic}
+          />
           <div className="st-shade" />
-          <div className="st-low">
-            <p className="st-kick">Dubai · since 2006</p>
-            <h1 className="st-h1">W. Melo<br />Doumani</h1>
+          <div className="st-head">
+            <h1 className="st-h1s">W. Melo Doumani</h1>
             <p className="st-lede">I write, film and build football stories, and the apps that keep fans coming back.</p>
           </div>
           <Next label="The fan" />
@@ -238,8 +282,54 @@ export function ScrollStory() {
             <p className="st-kick">Chapter two · 2006 onwards</p>
             <h2 className="st-h2">The writer</h2>
             <p className="st-big"><b>8,000+</b> pieces on football.</p>
-            <p className="st-body">Arab News, The Watch Post and Meer. Match analysis, features and essays, then copy for e& and research for Standard Bank.</p>
-            <p className="st-body">Author of <i>The Smudge on the Canvas</i>.</p>
+            <ul className="st-mast" aria-label="Published in">
+              <li className="st-mast-a">Arab News</li>
+              <li className="st-mast-b">The Watch Post</li>
+              <li className="st-mast-c">Meer</li>
+            </ul>
+            <p className="st-body">Match analysis, features and essays for twenty years. Then three books and three papers.</p>
+          </div>
+          <Next label="The books" />
+        </section>
+
+        <section className="st-s st-shelf" data-chapter="writer" aria-label="The books">
+          <div className="st-mid">
+            <p className="st-kick">On the shelf</p>
+            <h2 className="st-h2 st-h2s">The books</h2>
+          </div>
+          <div className="st-strip st-books" tabIndex={0} aria-label="Books by W. Melo Doumani">
+            {books.map((b, i) => (
+              <a key={b.href} className={`st-book st-book--${i + 1}`} href={b.href} target="_blank" rel="noopener noreferrer">
+                <span className="st-cover" aria-hidden="true">
+                  <span className="st-art" />
+                  <span className="st-ct">{b.title}</span>
+                  <span className="st-cb">W. Melo Doumani</span>
+                </span>
+                <span className="st-cap"><b>{b.title}</b>{b.meta}</span>
+              </a>
+            ))}
+          </div>
+          <Next label="The papers" />
+        </section>
+
+        <section className="st-s st-shelf" data-chapter="writer" aria-label="The papers">
+          <div className="st-mid">
+            <p className="st-kick">Research</p>
+            <h2 className="st-h2 st-h2s">The papers</h2>
+          </div>
+          <div className="st-strip st-books" tabIndex={0} aria-label="Papers by W. Melo Doumani">
+            {papers.map((p, i) => (
+              <a key={p.href} className={`st-paper st-paper--${i + 1}`} href={p.href} target="_blank" rel="noopener noreferrer">
+                <span className="st-cover" aria-hidden="true">
+                  <span className="st-jr">Zenodo · Paper {i + 1}</span>
+                  <span className="st-art" />
+                  <span className="st-ct">{(p.pageTitle ?? p.title).split(":")[0]}</span>
+                  <span className="st-cs">{(p.pageTitle ?? p.title).split(":")[1]?.trim()}</span>
+                  <span className="st-cb">W. Melo Doumani</span>
+                </span>
+                <span className="st-cap"><b>{p.pageTitle ?? p.title}</b>{p.meta}</span>
+              </a>
+            ))}
           </div>
           <Next label="The filmmaker" />
         </section>
