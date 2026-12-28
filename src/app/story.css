@@ -769,3 +769,8 @@ body {
   .st-open .st-bgv { object-fit: contain; }
   .st-open .st-shade { background: linear-gradient(#07090fcc, transparent 14%, transparent 86%, #07090fcc); }
 }
+
+/* phones: keep text clear of the chapter dots on the right edge */
+@media (max-width: 600px) {
+  .st-mid { padding-right: 26px; }
+}
