@@ -1,0 +1,388 @@
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  MAP,
+  alsoBuilt,
+  builtApps,
+  chapters,
+  filmStills,
+  howIWork,
+  nextUp,
+  posters,
+  soundtrack,
+  MUSIC_BASE,
+  type ChapterId,
+} from "@/data/story";
+import { identity, reel } from "@/data/cv";
+
+const YT = "https://www.youtube.com/@thereflectivefootball";
+const IG = "https://www.instagram.com/thereflectivefootball";
+
+function Next({ label }: { label: string }) {
+  return (
+    <p className="st-next" aria-hidden="true">
+      <span>Next</span> {label}
+      <svg viewBox="0 0 24 24" width="18" height="18">
+        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </p>
+  );
+}
+
+export function ScrollStory() {
+  const feed = useRef<HTMLElement>(null);
+  const [chapter, setChapter] = useState<ChapterId>("open");
+  const [muted, setMuted] = useState(true);
+  const [begun, setBegun] = useState(false);
+  const [track, setTrack] = useState(0);
+  const decks = [useRef<HTMLAudioElement>(null), useRef<HTMLAudioElement>(null)];
+  const live = useRef(0); // which deck is playing
+  const fading = useRef(false);
+  const hasMusic = MUSIC_BASE !== "";
+  const FADE = 4; // seconds of crossfade between songs
+  const VOL = 0.7;
+
+  const srcOf = (i: number) => `${MUSIC_BASE.replace(/\/$/, "")}/${soundtrack[i].file}`;
+
+  const ramp = (a: HTMLAudioElement, to: number, done?: () => void) => {
+    const from = a.volume;
+    const t0 = performance.now();
+    const tick = () => {
+      const k = Math.min(1, (performance.now() - t0) / (FADE * 1000));
+      a.volume = from + (to - from) * k;
+      if (k < 1) requestAnimationFrame(tick);
+      else done?.();
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const startTrack = (i: number, fadeIn: boolean) => {
+    const a = decks[live.current].current;
+    if (!a || !hasMusic) return;
+    a.src = srcOf(i);
+    a.volume = fadeIn ? 0 : VOL;
+    a.play().catch(() => {});
+    if (fadeIn) ramp(a, VOL);
+  };
+
+  // The song plays through whatever is on screen. Only near its end does the
+  // next one fade in over it.
+  const onTime = () => {
+    const a = decks[live.current].current;
+    if (!a || fading.current || !a.duration) return;
+    if (a.duration - a.currentTime > FADE) return;
+    fading.current = true;
+    const next = (track + 1) % soundtrack.length;
+    ramp(a, 0, () => a.pause());
+    live.current = 1 - live.current;
+    setTrack(next);
+    startTrack(next, true);
+    setTimeout(() => { fading.current = false; }, FADE * 1000 + 200);
+  };
+
+  const begin = () => {
+    setBegun(true);
+    setMuted(false);
+    startTrack(0, true);
+    // unlock the second deck inside this tap, so phones let the next song start later
+    const b = decks[1].current;
+    if (b && hasMusic) {
+      b.src = srcOf(1);
+      b.muted = true;
+      b.play().then(() => { b.pause(); b.muted = false; }).catch(() => { b.muted = false; });
+    }
+    const v = feed.current?.querySelector<HTMLVideoElement>(".st-open video");
+    if (v) {
+      if (!v.src && v.dataset.src) v.src = v.dataset.src;
+      v.muted = true; // the soundtrack carries the sound; films stay silent under it
+      v.play().catch(() => {});
+    }
+  };
+
+  useEffect(() => {
+    const root = feed.current;
+    if (!root) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const screens = [...root.querySelectorAll<HTMLElement>(".st-s")];
+
+    const load = (v: HTMLVideoElement | null) => {
+      if (v && !v.src && v.dataset.src) v.src = v.dataset.src;
+    };
+
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const s = e.target as HTMLElement;
+          const v = s.querySelector("video");
+          if (e.isIntersecting && e.intersectionRatio > 0.6) {
+            setChapter(s.dataset.chapter as ChapterId);
+            s.classList.add("is-in");
+            const i = screens.indexOf(s);
+            load(screens[i + 1]?.querySelector("video") ?? null);
+            if (v) {
+              load(v);
+              v.muted = true;
+              if (!still.matches) v.play().catch(() => {});
+            }
+          } else if (v && e.intersectionRatio < 0.3) {
+            v.pause();
+          }
+        }
+      },
+      { root, threshold: [0, 0.3, 0.61] },
+    );
+    screens.forEach((s) => seen.observe(s));
+
+    const onKey = (e: KeyboardEvent) => {
+      const d = ({ ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 } as Record<string, number>)[e.key];
+      if (!d) return;
+      e.preventDefault();
+      root.scrollBy({ top: d * root.clientHeight, behavior: still.matches ? "auto" : "smooth" });
+    };
+    addEventListener("keydown", onKey);
+    return () => {
+      seen.disconnect();
+      removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  const toggleSound = () => {
+    const m = !muted;
+    setMuted(m);
+    const a = decks[live.current].current;
+    if (!a || !hasMusic) return;
+    if (m) a.pause();
+    else if (a.src) a.play().catch(() => {});
+    else startTrack(track, true);
+  };
+
+  const jump = (id: ChapterId) => {
+    const t = feed.current?.querySelector<HTMLElement>(`[data-chapter="${id}"]`);
+    t?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <div className="st">
+      <div className="st-top">
+        <a href="#open" className="st-mark" onClick={(e) => { e.preventDefault(); jump("open"); }}>
+          W. Melo Doumani
+        </a>
+        {begun ? (
+          <button type="button" className="st-snd" aria-pressed={!muted} onClick={toggleSound}>
+            <span className="st-eq" aria-hidden="true" data-on={!muted && hasMusic} />
+            <span className="st-np">
+              {hasMusic
+                ? muted
+                  ? "Music off"
+                  : `${soundtrack[track].title} · ${soundtrack[track].by}`
+                : "Music coming"}
+            </span>
+          </button>
+        ) : null}
+      </div>
+
+      <audio ref={decks[0]} onTimeUpdate={onTime} preload="none" />
+      <audio ref={decks[1]} onTimeUpdate={onTime} preload="none" />
+
+      {!begun ? (
+        <div className="st-gate">
+          <p className="st-kick">A short film about my work</p>
+          <button type="button" className="st-begin" onClick={begin} autoFocus>
+            Tap to begin
+          </button>
+          <p className="st-small">{hasMusic ? "With music. Scroll at your own pace." : "Scroll at your own pace."}</p>
+        </div>
+      ) : null}
+      <nav className="st-dots" aria-label="Chapters">
+        {chapters.map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            className="st-dot"
+            aria-current={chapter === c.id ? "step" : undefined}
+            onClick={() => jump(c.id)}
+          >
+            <span>{c.label}</span>
+          </button>
+        ))}
+      </nav>
+
+      <main ref={feed} className="st-feed" id="main">
+        {/* OPENING */}
+        <section className="st-s st-open" data-chapter="open" id="open" aria-label="Opening">
+          <video className="st-bgv" muted loop playsInline preload="metadata" poster={reel.image} data-src={reel.video} />
+          <div className="st-shade" />
+          <div className="st-low">
+            <p className="st-kick">Dubai · since 2006</p>
+            <h1 className="st-h1">W. Melo<br />Doumani</h1>
+            <p className="st-lede">I write, film and build football stories, and the apps that keep fans coming back.</p>
+          </div>
+          <Next label="The fan" />
+        </section>
+
+        {/* THE FAN */}
+        <section className="st-s st-text" data-chapter="fan" aria-label="The fan">
+          <div className="st-mid">
+            <p className="st-kick">Chapter one</p>
+            <h2 className="st-h2">The fan</h2>
+            <p className="st-body st-ph">[Where it started: the club, the city, the first match you remember.]</p>
+            <p className="st-body st-ph">[One line on why the fans, not the players, became your story.]</p>
+          </div>
+          <Next label="The writer" />
+        </section>
+
+        {/* THE WRITER */}
+        <section className="st-s st-text" data-chapter="writer" aria-label="The writer">
+          <div className="st-mid">
+            <p className="st-kick">Chapter two · 2006 onwards</p>
+            <h2 className="st-h2">The writer</h2>
+            <p className="st-big"><b>8,000+</b> pieces on football.</p>
+            <p className="st-body">Arab News, The Watch Post and Meer. Match analysis, features and essays, then copy for e& and research for Standard Bank.</p>
+            <p className="st-body">Author of <i>The Smudge on the Canvas</i>.</p>
+          </div>
+          <Next label="The filmmaker" />
+        </section>
+
+        {/* THE FILMMAKER */}
+        <section className="st-s st-film" data-chapter="filmmaker" aria-label="The filmmaker">
+          <div className="st-mid">
+            <p className="st-kick">Chapter three · since May 2026</p>
+            <h2 className="st-h2">The filmmaker</h2>
+            <p className="st-body">Twenty years writing about football, then I built the thing I wanted to watch. We don&apos;t film the pitch. We film the people watching it.</p>
+          </div>
+          <div className="st-strip" tabIndex={0} aria-label="Stills from The Reflective Football">
+            {filmStills.map((f) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={f.src} src={f.src} alt={f.alt} loading="lazy" />
+            ))}
+          </div>
+          <div className="st-stats">
+            <p><b>104,000+</b> YouTube views</p>
+            <p><b>656,000+</b> Instagram views in 180 days</p>
+            <p>No paid promotion</p>
+          </div>
+          <Next label="The slate" />
+        </section>
+
+        <section className="st-s st-film" data-chapter="filmmaker" aria-label="Reflective Pictures">
+          <div className="st-mid">
+            <p className="st-kick">Reflective Pictures</p>
+            <h2 className="st-h2 st-h2s">The slate</h2>
+            <p className="st-body">Features and series in development, written in Dubai.</p>
+          </div>
+          <div className="st-strip st-posters" tabIndex={0} aria-label="Film posters">
+            {posters.map(([k, n, l]) => (
+              <figure key={k}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`${MAP}/img/p-${k}.jpg`} alt={`Poster for ${n}`} loading="lazy" />
+                <figcaption><b>{n}</b>{l}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <a className="st-btn st-btn--line" href="https://pictures.thereflectivefootball.com" target="_blank" rel="noopener noreferrer">See the slate</a>
+          <Next label="The builder" />
+        </section>
+
+        {/* THE BUILDER */}
+        <section className="st-s st-text" data-chapter="builder" aria-label="The builder">
+          <div className="st-mid">
+            <p className="st-kick">Chapter four · 2026</p>
+            <h2 className="st-h2">The builder</h2>
+            <p className="st-body">Then I started shipping software. Every app below went online in 2026, in the order you&apos;ll see them.</p>
+          </div>
+          <Next label={builtApps[0].name} />
+        </section>
+
+        {builtApps.map((a, i) => (
+          <section
+            key={a.id}
+            className="st-s st-app"
+            data-chapter="builder"
+            aria-label={a.name}
+            style={{ "--glow": a.glow, "--ac": a.accent } as CSSProperties}
+          >
+            <div className="st-vid">
+              {a.video ? (
+                <video muted loop playsInline preload="none" poster={`${MAP}/v/${a.video}.jpg`} data-src={`${MAP}/v/${a.video}.mp4`} />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={`${MAP}/img/${a.still}`} alt="" loading="lazy" />
+              )}
+            </div>
+            <div className="st-card">
+              <p className="st-when">{a.when}</p>
+              <h2 className="st-h2 st-h2s">{a.name}</h2>
+              <p className="st-what">{a.what}</p>
+              <p className="st-body">{a.line}</p>
+              {a.href ? (
+                <a className="st-btn" href={a.href} target="_blank" rel="noopener noreferrer">Open it</a>
+              ) : (
+                <a className="st-btn st-btn--line" href={`mailto:${identity.email}?subject=${encodeURIComponent(a.name)}`}>{a.note}</a>
+              )}
+            </div>
+            <Next label={builtApps[i + 1]?.name ?? "And more"} />
+          </section>
+        ))}
+
+        <section className="st-s st-text" data-chapter="builder" aria-label="Also built">
+          <div className="st-mid">
+            <p className="st-kick">Also built</p>
+            <ul className="st-list">
+              {alsoBuilt.map((x) => <li key={x}>{x}</li>)}
+            </ul>
+          </div>
+          <Next label="How I work" />
+        </section>
+
+        {/* HOW I WORK */}
+        <section className="st-s st-text" data-chapter="how" aria-label="How I work">
+          <div className="st-mid">
+            <p className="st-kick">Chapter five</p>
+            <h2 className="st-h2">How I work</h2>
+            <dl className="st-how">
+              {howIWork.map(([t, l]) => (
+                <div key={t}><dt>{t}</dt><dd>{l}</dd></div>
+              ))}
+            </dl>
+            <p className="st-small">English, Arabic and French. Spanish and Italian too. <a href={identity.cvFile} target="_blank" rel="noopener noreferrer">Full CV</a></p>
+          </div>
+          <Next label="Now and next" />
+        </section>
+
+        {/* NOW AND NEXT */}
+        <section className="st-s st-text st-end" data-chapter="next" aria-label="Now and next">
+          <div className="st-mid">
+            <p className="st-kick">Chapter six · 2027</p>
+            <h2 className="st-h2">Now and next</h2>
+            <p className="st-body st-ph">[What you are building in 2027, in one or two lines.]</p>
+            <ul className="st-soon">
+              {nextUp.map(([h, l]) => (
+                <li key={h}><b>{h}</b> {l}</li>
+              ))}
+            </ul>
+            <div className="st-go">
+              <a className="st-btn" href={`mailto:${identity.email}?subject=${encodeURIComponent("Working together")}`}>Work with me</a>
+              <a className="st-btn st-btn--line" href={IG} target="_blank" rel="noopener noreferrer">Follow along</a>
+            </div>
+            <p className="st-small">
+              <a href={YT} target="_blank" rel="noopener noreferrer">YouTube</a> ·{" "}
+              <a href={IG} target="_blank" rel="noopener noreferrer">Instagram</a> ·{" "}
+              <a href="https://linkedin.com/in/wmelodoumani" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·{" "}
+              <a href="https://github.com/Metron84" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </p>
+            <details className="st-credits">
+              <summary>Music on this page</summary>
+              <ol>
+                {soundtrack.map((t) => (
+                  <li key={t.file}>{t.title}, {t.by}</li>
+                ))}
+              </ol>
+              <p>All music belongs to its composers, performers and labels.</p>
+            </details>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
