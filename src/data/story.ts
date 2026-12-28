@@ -189,10 +189,12 @@ export const nextUp = [
 export const MUSIC_BASE = process.env.NEXT_PUBLIC_MUSIC_BASE ?? "";
 
 export const soundtrack = [
-  { title: "On the Nature of Daylight", by: "Max Richter", file: "on-the-nature-of-daylight.mp3" },
+  // waiting for the file (over the Drive connector's size limit):
+  // { title: "On the Nature of Daylight", by: "Max Richter", file: "on-the-nature-of-daylight.mp3" },
   { title: "The Departure", by: "Max Richter", file: "the-departure.mp3" },
   { title: "Comptine d'un autre été", by: "Yann Tiersen", file: "comptine-d-un-autre-ete.mp3" },
-  { title: "Experience", by: "Ludovico Einaudi", file: "experience.mp3" },
+  // waiting for the file (over the Drive connector's size limit):
+  // { title: "Experience", by: "Ludovico Einaudi", file: "experience.mp3" },
   { title: "Ala", by: "Joep Beving", file: "ala.mp3" },
   { title: "Cornfield Chase", by: "Hans Zimmer", file: "cornfield-chase.mp3" },
   { title: "Departure (Home)", by: "Max Richter", file: "departure-home.mp3" },
